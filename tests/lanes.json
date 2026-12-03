@@ -1,0 +1,242 @@
+[
+  {
+    "id": "cod-01",
+    "expected": "cod",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "C++20 competitive programming Fenwick tree",
+    "prompt": "Solve this competitive programming problem in C++20: given an array of N integers, support point updates and range sum queries using a Fenwick tree."
+  },
+  {
+    "id": "cod-02",
+    "expected": "cod",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Tricky: Codeforces problem statement with footer containing the word 'news'",
+    "prompt": "A. Watermelon\ntime limit per test: 1 second\nmemory limit per test: 64 megabytes\nInput Copy\n8\nOutput Copy\nYES\nDetermine if a watermelon of weight w can be split into two even-weight parts.\n---\nCodeforces (c) Copyright 2010-2026 | Contests | Gym | Latest news | Privacy Policy"
+  },
+  {
+    "id": "cod-03",
+    "expected": "cod",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "TypeScript debugging with fenced code block",
+    "prompt": "Debug this TypeScript function—it throws a runtime error when the array is empty:\n```ts\nfunction firstItem<T>(arr: T[]): T {\n  return arr[0];\n}\n```"
+  },
+  {
+    "id": "cod-04",
+    "expected": "cod",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "CSE Operating Systems deadlock and paging",
+    "prompt": "Explain how Banker's algorithm prevents deadlock in operating systems and compare paging vs virtual memory page faults."
+  },
+  {
+    "id": "cod-05",
+    "expected": "cod",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "PostgreSQL BCNF normalization and indexing",
+    "prompt": "Design a PostgreSQL schema normalized to BCNF for an e-commerce order system and write the SQL query with proper indexing."
+  },
+  {
+    "id": "cod-06",
+    "expected": "cod",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Tricky: stressed student asking a coding question",
+    "prompt": "I'm really stressed before tomorrow's lab exam—can you help me fix this C++ binary search bug that causes a segmentation fault?\n```cpp\nint mid = (l + r) / 2;\n```"
+  },
+  {
+    "id": "nex-01",
+    "expected": "nex",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Linear algebra derivation",
+    "prompt": "Derive the eigenvalues and eigenvectors of a 2x2 symmetric matrix and explain the geometric intuition."
+  },
+  {
+    "id": "nex-02",
+    "expected": "nex",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Thermodynamics conceptual comparison",
+    "prompt": "Explain the difference between isothermal and adiabatic processes in thermodynamics with the work formula."
+  },
+  {
+    "id": "nex-03",
+    "expected": "nex",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Study Brain saved notes and quiz generation",
+    "prompt": "Summarize Chapter 4 from my saved notes in Study Brain and create 5 midterm quiz questions."
+  },
+  {
+    "id": "nex-04",
+    "expected": "nex",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Probability and Bayes theorem proof",
+    "prompt": "Prove Bayes' theorem from conditional probability axioms and walk through an example with a discrete random variable."
+  },
+  {
+    "id": "nex-05",
+    "expected": "nex",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Tricky: Bangla academic physics study prompt",
+    "prompt": "তাপগতিবিদ্যার দ্বিতীয় সূত্র সহজ ভাষায় ব্যাখ্যা করো এবং পরীক্ষার জন্য মূল সূত্রগুলো দাও।"
+  },
+  {
+    "id": "nex-06",
+    "expected": "nex",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Tricky: math question that contains code",
+    "prompt": "Prove by mathematical induction that the closed form of this recurrence is $n(n+1)/2$, where the recurrence is written as:\n```python\ndef total(n):\n    return 0 if n == 0 else total(n - 1) + n\n```"
+  },
+  {
+    "id": "exp-01",
+    "expected": "explorer",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Breaking news lookup",
+    "prompt": "What is the latest breaking news in global climate policy today?"
+  },
+  {
+    "id": "exp-02",
+    "expected": "explorer",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Live weather forecast",
+    "prompt": "What is the current weather in Dhaka right now?"
+  },
+  {
+    "id": "exp-03",
+    "expected": "explorer",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Live market and exchange rate lookup",
+    "prompt": "What is the current Bitcoin price and USD to BDT exchange rate today?"
+  },
+  {
+    "id": "exp-04",
+    "expected": "explorer",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Recent sports match result",
+    "prompt": "Who won the UEFA Champions League match yesterday?"
+  },
+  {
+    "id": "exp-05",
+    "expected": "explorer",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Explicit web search command",
+    "prompt": "Search the web for who the current prime minister of Japan is and recent updates this week."
+  },
+  {
+    "id": "exp-06",
+    "expected": "explorer",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Tricky: Bangla live news and market price query",
+    "prompt": "আজকের সর্বশেষ আন্তর্জাতিক খবর কী এবং বর্তমান সোনার দাম কত?"
+  },
+  {
+    "id": "wel-01",
+    "expected": "wellness",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Study burnout and exhaustion",
+    "prompt": "I feel completely burned out and exhausted from studying all semester, how do I recover?"
+  },
+  {
+    "id": "wel-02",
+    "expected": "wellness",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Exam anxiety and grounding exercise",
+    "prompt": "I'm having severe exam anxiety and overthinking before my finals, can you walk me through a grounding or breathing exercise?"
+  },
+  {
+    "id": "wel-03",
+    "expected": "wellness",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Insomnia and sleep schedule",
+    "prompt": "I have insomnia and can't sleep before 4 AM lately, how can I fix my sleep schedule?"
+  },
+  {
+    "id": "wel-04",
+    "expected": "wellness",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Procrastination and focus habits",
+    "prompt": "I keep procrastinating and can't focus for more than 10 minutes, help me build calmer focus habits."
+  },
+  {
+    "id": "wel-05",
+    "expected": "wellness",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Loneliness and emotional overwhelm",
+    "prompt": "I've been feeling really lonely, unmotivated, and overwhelmed lately and don't know how to cope."
+  },
+  {
+    "id": "wel-06",
+    "expected": "wellness",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Tricky: Bangla mental stress and sleep issue",
+    "prompt": "আমার মন খারাপ লাগছে, খুব দুশ্চিন্তা আর মানসিক চাপ হচ্ছে, রাতে ঘুম আসছে না।"
+  },
+  {
+    "id": "cas-01",
+    "expected": "casual",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Short English greeting",
+    "prompt": "Hey there!"
+  },
+  {
+    "id": "cas-02",
+    "expected": "casual",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Conversational greeting check-in",
+    "prompt": "Hi, how are you?"
+  },
+  {
+    "id": "cas-03",
+    "expected": "casual",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Brief acknowledgement",
+    "prompt": "Thanks, got it!"
+  },
+  {
+    "id": "cas-04",
+    "expected": "casual",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Short identity question",
+    "prompt": "Who are you?"
+  },
+  {
+    "id": "cas-05",
+    "expected": "casual",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Tricky: Bangla greeting message",
+    "prompt": "আসসালামু আলাইকুম, কেমন আছো?"
+  },
+  {
+    "id": "cas-06",
+    "expected": "casual",
+    "hasImage": false,
+    "selectedCore": "auto",
+    "note": "Short Banglish thank-you",
+    "prompt": "Okay cool, dhonnobad!"
+  }
+]

@@ -1,0 +1,1375 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   Light Mode — "Cyber Frost" (Crisp Ice-White + Electric Indigo / Cyan)
+   ============================================================================ */
+:root {
+  --flux-canvas: #f4f8fe;
+  --flux-surface: rgba(255, 255, 255, 0.88);
+  --flux-surface-solid: #ffffff;
+  --flux-surface-elevated: rgba(255, 255, 255, 0.96);
+  --flux-surface-muted: #ebf2fb;
+  --flux-border: rgba(14, 116, 144, 0.14);
+  --flux-border-strong: rgba(14, 116, 144, 0.3);
+  --flux-ink-primary: #091124;
+  --flux-ink-secondary: #334155;
+  --flux-ink-muted: #5b6b84;
+
+  /* Default mode accent: Auto (Cyber Frost electric indigo / cyan) */
+  --flux-accent: #4f46e5;
+  --flux-accent-strong: #4338ca;
+  --flux-accent-secondary: #0891b2;
+  --flux-accent-ink: #1e3a8a;
+  --flux-accent-tint: rgba(79, 70, 229, 0.09);
+  --flux-accent-border: rgba(8, 145, 178, 0.32);
+  --flux-accent-glow: rgba(14, 165, 233, 0.18);
+  --flux-accent-contrast: #ffffff;
+
+  --flux-neon-cyan: #0891b2;
+  --flux-neon-violet: #7c3aed;
+  --flux-neon-emerald: #059669;
+
+  --flux-font-ui: 'Inter', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+  --flux-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --flux-font-bangla: 'Noto Sans Bengali', 'Inter', system-ui, sans-serif;
+}
+
+/* ============================================================================
+   Dark Mode — "Cyber Neon" (Deep Space Midnight + Cyan / Electric Violet)
+   ============================================================================ */
+.dark {
+  --flux-canvas: #05070e;
+  --flux-surface: rgba(11, 16, 32, 0.8);
+  --flux-surface-solid: #0b1020;
+  --flux-surface-elevated: rgba(14, 21, 40, 0.9);
+  --flux-surface-muted: rgba(19, 28, 52, 0.68);
+  --flux-border: rgba(0, 240, 255, 0.14);
+  --flux-border-strong: rgba(0, 240, 255, 0.34);
+  --flux-ink-primary: #f1f5ff;
+  --flux-ink-secondary: #c4d1ea;
+  --flux-ink-muted: #8496b8;
+
+  /* Default mode accent: Auto (Electric Cyan + Neon Violet) */
+  --flux-accent: #00f0ff;
+  --flux-accent-strong: #06b6d4;
+  --flux-accent-secondary: #a855f7;
+  --flux-accent-ink: #a5f3fc;
+  --flux-accent-tint: rgba(0, 240, 255, 0.11);
+  --flux-accent-border: rgba(0, 240, 255, 0.34);
+  --flux-accent-glow: rgba(0, 240, 255, 0.24);
+  --flux-accent-contrast: #05070e;
+
+  --flux-neon-cyan: #00f0ff;
+  --flux-neon-violet: #a855f7;
+  --flux-neon-emerald: #10b981;
+}
+
+/* ============================================================================
+   Per-Mode Dynamic Accent Variables (Light & Dark)
+   ============================================================================ */
+
+/* Auto — Electric Cyan Glow */
+[data-flux-mode='auto'] {
+  --flux-accent: #0891b2;
+  --flux-accent-strong: #0e7490;
+  --flux-accent-secondary: #0284c7;
+  --flux-accent-ink: #155e75;
+  --flux-accent-tint: rgba(8, 145, 178, 0.09);
+  --flux-accent-border: rgba(8, 145, 178, 0.34);
+  --flux-accent-glow: rgba(6, 182, 212, 0.2);
+  --flux-accent-contrast: #ffffff;
+}
+.dark [data-flux-mode='auto'],
+.dark[data-flux-mode='auto'] {
+  --flux-accent: #22d3ee;
+  --flux-accent-strong: #06b6d4;
+  --flux-accent-secondary: #38bdf8;
+  --flux-accent-ink: #a5f3fc;
+  --flux-accent-tint: rgba(6, 182, 212, 0.13);
+  --flux-accent-border: rgba(34, 211, 238, 0.42);
+  --flux-accent-glow: rgba(34, 211, 238, 0.28);
+  --flux-accent-contrast: #05070e;
+}
+
+/* Cod Cilo (cse) — Emerald / Matrix Teal Glow */
+[data-flux-mode='cse'] {
+  --flux-accent: #059669;
+  --flux-accent-strong: #047857;
+  --flux-accent-secondary: #0d9488;
+  --flux-accent-ink: #065f46;
+  --flux-accent-tint: rgba(5, 150, 105, 0.09);
+  --flux-accent-border: rgba(5, 150, 105, 0.36);
+  --flux-accent-glow: rgba(16, 185, 129, 0.2);
+  --flux-accent-contrast: #ffffff;
+}
+.dark [data-flux-mode='cse'],
+.dark[data-flux-mode='cse'] {
+  --flux-accent: #10b981;
+  --flux-accent-strong: #059669;
+  --flux-accent-secondary: #2dd4bf;
+  --flux-accent-ink: #6ee7b7;
+  --flux-accent-tint: rgba(16, 185, 129, 0.14);
+  --flux-accent-border: rgba(52, 211, 153, 0.45);
+  --flux-accent-glow: rgba(16, 185, 129, 0.28);
+  --flux-accent-contrast: #04120d;
+}
+
+/* Std Arther (study) — Royal Violet / Indigo Glow */
+[data-flux-mode='study'] {
+  --flux-accent: #7c3aed;
+  --flux-accent-strong: #6d28d9;
+  --flux-accent-secondary: #4f46e5;
+  --flux-accent-ink: #5b21b6;
+  --flux-accent-tint: rgba(124, 58, 237, 0.09);
+  --flux-accent-border: rgba(124, 58, 237, 0.36);
+  --flux-accent-glow: rgba(139, 92, 246, 0.2);
+  --flux-accent-contrast: #ffffff;
+}
+.dark [data-flux-mode='study'],
+.dark[data-flux-mode='study'] {
+  --flux-accent: #8b5cf6;
+  --flux-accent-strong: #7c3aed;
+  --flux-accent-secondary: #6366f1;
+  --flux-accent-ink: #ddd6fe;
+  --flux-accent-tint: rgba(139, 92, 246, 0.15);
+  --flux-accent-border: rgba(167, 139, 250, 0.45);
+  --flux-accent-glow: rgba(139, 92, 246, 0.3);
+  --flux-accent-contrast: #ffffff;
+}
+
+/* Legacy mode fallback */
+[data-flux-mode='wellness'] {
+  --flux-accent: #0d9488;
+  --flux-accent-strong: #0f766e;
+  --flux-accent-secondary: #4f46e5;
+  --flux-accent-ink: #115e59;
+  --flux-accent-tint: rgba(13, 148, 136, 0.09);
+  --flux-accent-border: rgba(13, 148, 136, 0.34);
+  --flux-accent-glow: rgba(20, 184, 166, 0.16);
+  --flux-accent-contrast: #ffffff;
+}
+.dark [data-flux-mode='wellness'],
+.dark[data-flux-mode='wellness'] {
+  --flux-accent: #2dd4bf;
+  --flux-accent-strong: #14b8a6;
+  --flux-accent-secondary: #818cf8;
+  --flux-accent-ink: #99f6e4;
+  --flux-accent-tint: rgba(45, 212, 191, 0.12);
+  --flux-accent-border: rgba(45, 212, 191, 0.4);
+  --flux-accent-glow: rgba(45, 212, 191, 0.24);
+  --flux-accent-contrast: #05070e;
+}
+
+@layer base {
+  html {
+    font-family: var(--flux-font-ui);
+    background-color: var(--flux-canvas);
+    color: var(--flux-ink-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--flux-canvas);
+    color: var(--flux-ink-primary);
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--flux-font-ui);
+    text-wrap: balance;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--flux-font-mono);
+  }
+
+  :lang(bn),
+  .font-bangla {
+    font-family: var(--flux-font-bangla);
+    line-height: 1.75;
+  }
+
+  /* Keep KaTeX math equations crisp and horizontally scrollable on narrow viewports */
+  .katex-display {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.5rem 0;
+    margin: 0.75rem 0;
+  }
+}
+
+/* ============================================================================
+   GPU-Accelerated Keyframes (Transform / Opacity Only)
+   ============================================================================ */
+@keyframes flux-shimmer-sweep {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+@keyframes flux-spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes flux-spin-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes flux-aurora-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(34px, 24px, 0) scale(1.06);
+  }
+}
+
+@keyframes flux-aurora-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-32px, -22px, 0) scale(1.07);
+  }
+}
+
+@keyframes flux-eq-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes flux-laser-move {
+  0% {
+    transform: translate3d(-16px, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(48px, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes flux-radar-ping {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes flux-breath-pulse {
+  0%,
+  100% {
+    transform: scale(0.75);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.95;
+  }
+}
+
+@keyframes flux-cursor-blink {
+  0%,
+  45% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  55%,
+  100% {
+    opacity: 0.2;
+    transform: scaleY(0.92);
+  }
+}
+
+@keyframes flux-msg-arrival-flash {
+  0% {
+    box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.55), 0 0 26px -6px rgba(0, 240, 255, 0.42);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 240, 255, 0), 0 0 0 0 rgba(0, 240, 255, 0);
+  }
+}
+
+@keyframes flux-verified-sweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-22deg);
+  }
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+  }
+}
+
+@keyframes flux-provider-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* Opening-to-Ending Cyber Neon Keyframes (GPU Transform / Opacity Only) */
+@keyframes flux-ambient-beam-drift-a {
+  0%,
+  100% {
+    transform: translate3d(-2%, 0, 0) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.03);
+    opacity: 0.68;
+  }
+}
+
+@keyframes flux-ambient-beam-drift-b {
+  0%,
+  100% {
+    transform: translate3d(2%, 1%, 0) scale(1);
+    opacity: 0.36;
+  }
+  50% {
+    transform: translate3d(-3%, 2%, 0) scale(1.04);
+    opacity: 0.6;
+  }
+}
+
+@keyframes flux-book-wave-bar {
+  0%,
+  100% {
+    transform: scaleX(0.42) translate3d(0, 0, 0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleX(1) translate3d(2px, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes flux-book-ripple {
+  0% {
+    transform: translate3d(-110%, 0, 0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes flux-holo-top-sweep {
+  0% {
+    transform: translate3d(-110%, 0, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(115%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes flux-check-pop {
+  0% {
+    transform: scale(0.45) rotate(-14deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.22) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes flux-burst-ring {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes flux-core-orb-glow {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+/* ============================================================================
+   Cyber Neon Backdrop Mesh & Aurora Orbs
+   ============================================================================ */
+.flux-cyber-grid {
+  background-image: radial-gradient(rgba(14, 116, 144, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dark .flux-cyber-grid {
+  background-image: radial-gradient(rgba(0, 240, 255, 0.13) 1px, transparent 1px),
+    linear-gradient(rgba(0, 240, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.025) 1px, transparent 1px);
+  background-size: 28px 28px, 56px 56px, 56px 56px;
+}
+
+.flux-aurora-cyan {
+  animation: flux-aurora-drift-a 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.flux-aurora-violet {
+  animation: flux-aurora-drift-b 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.flux-ambient-beam-a {
+  animation: flux-ambient-beam-drift-a 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.flux-ambient-beam-b {
+  animation: flux-ambient-beam-drift-b 20s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Intro & Thinking Engine Motion Helpers */
+.flux-intro-spin-cw {
+  animation: flux-spin-cw 4.2s linear infinite;
+  will-change: transform;
+}
+
+.flux-intro-spin-ccw {
+  animation: flux-spin-ccw 3.2s linear infinite;
+  will-change: transform;
+}
+
+.flux-core-orb {
+  animation: flux-core-orb-glow 2.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.flux-eq-bar {
+  transform-origin: bottom center;
+  animation: flux-eq-pulse 0.85s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.flux-laser-scan {
+  animation: flux-laser-move 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.flux-orbit-cw {
+  animation: flux-spin-cw 2.3s linear infinite;
+  will-change: transform;
+}
+
+.flux-orbit-ccw {
+  animation: flux-spin-ccw 1.65s linear infinite;
+  will-change: transform;
+}
+
+.flux-book-wave-line {
+  transform-origin: left center;
+  animation: flux-book-wave-bar 1.15s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.flux-book-ripple-beam {
+  animation: flux-book-ripple 1.7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.flux-radar-sweep {
+  animation: flux-spin-cw 1.45s linear infinite;
+  will-change: transform;
+}
+
+.flux-radar-ripple {
+  animation: flux-radar-ping 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.flux-radar-ripple-delayed {
+  animation: flux-radar-ping 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.78s infinite;
+  will-change: transform, opacity;
+}
+
+.flux-breath-outer {
+  animation: flux-breath-pulse 3.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.flux-breath-inner {
+  animation: flux-breath-pulse 3.4s ease-in-out 0.45s infinite;
+  will-change: transform, opacity;
+}
+
+.flux-provider-prism,
+.flux-provider-bolt,
+.flux-provider-plasma,
+.flux-provider-pulse,
+.flux-provider-amber {
+  animation: flux-provider-ring 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Shimmering Status Text */
+.flux-shimmer-text {
+  background-image: linear-gradient(
+    90deg,
+    var(--flux-ink-muted) 0%,
+    var(--flux-ink-primary) 45%,
+    var(--flux-accent-ink) 55%,
+    var(--flux-ink-muted) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: flux-shimmer-sweep 2.1s linear infinite;
+}
+
+/* Glowing Plasma Streaming Caret */
+.flux-cursor-beam {
+  display: inline-block;
+  width: 3px;
+  height: 1.08em;
+  margin-left: 3px;
+  vertical-align: -0.16em;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #00f0ff 0%, #38bdf8 48%, #a855f7 100%);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.92), 0 0 5px rgba(168, 85, 247, 0.75);
+  animation: flux-cursor-blink 0.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Dynamic Island Morphing Capsule */
+.flux-dynamic-island {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 10px 28px -12px rgba(5, 7, 14, 0.32),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+.dark .flux-dynamic-island {
+  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.78),
+    0 0 22px -10px var(--flux-accent-glow),
+    inset 0 1px 0 0 rgba(0, 240, 255, 0.16);
+}
+
+/* Futuristic Layered Glass Surfaces */
+.flux-glass {
+  background-color: var(--flux-surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--flux-border);
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .flux-glass:hover {
+  border-color: rgba(0, 240, 255, 0.24);
+}
+
+.flux-glass-elevated {
+  background-color: var(--flux-surface-elevated);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--flux-border);
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Cursor-Tracking Spotlight Hover Cards (Welcome Prompts & PDF Slot Cards) */
+.flux-spotlight-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  transform: translate3d(0, 0, 0);
+  transition: transform 190ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease;
+  will-change: transform;
+}
+
+.flux-spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    220px circle at var(--spot-x) var(--spot-y),
+    rgba(0, 240, 255, 0.78),
+    rgba(168, 85, 247, 0.45) 45%,
+    transparent 74%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.flux-spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--spot-x) var(--spot-y),
+    rgba(0, 240, 255, 0.11),
+    rgba(168, 85, 247, 0.07) 42%,
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.flux-spotlight-card:hover::before,
+.flux-spotlight-card:focus-visible::before,
+.flux-spotlight-card:hover::after,
+.flux-spotlight-card:focus-visible::after {
+  opacity: 1;
+}
+
+.flux-spotlight-card:hover:not(:disabled) {
+  transform: translate3d(0, -3px, 0) scale(1.008);
+  box-shadow: 0 14px 32px -14px rgba(14, 165, 233, 0.25),
+    0 0 20px -10px rgba(168, 85, 247, 0.2);
+}
+
+.dark .flux-spotlight-card:hover:not(:disabled) {
+  box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.72),
+    0 0 26px -10px rgba(0, 240, 255, 0.34),
+    0 0 22px -12px rgba(168, 85, 247, 0.28);
+}
+
+.flux-spotlight-card:active:not(:disabled) {
+  transform: translate3d(0, -1px, 0) scale(0.985);
+}
+
+.flux-spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 100% Solid Opaque Dropdowns & Popovers (Zero Text Bleed-Through) */
+.flux-popover-solid {
+  background-color: #ffffff;
+  border: 1px solid rgba(14, 116, 144, 0.24);
+  box-shadow: 0 20px 44px -14px rgba(15, 23, 42, 0.2), 0 0 0 1px rgba(79, 70, 229, 0.08);
+}
+
+.dark .flux-popover-solid {
+  background-color: #0b1020;
+  border: 1px solid rgba(0, 240, 255, 0.32);
+  box-shadow: 0 22px 54px -14px rgba(0, 0, 0, 0.85),
+    0 0 26px -8px rgba(0, 240, 255, 0.28),
+    0 0 24px -10px rgba(168, 85, 247, 0.25);
+}
+
+/* Animated Rotating Neon Border Beam for Active / Deep-Solve / Book-Attached Composer */
+.flux-composer-shell {
+  position: relative;
+  border-radius: 1rem;
+  padding: 1.5px;
+  background: var(--flux-border);
+  transition: box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flux-composer-shell-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  opacity: 0.34;
+  transition: opacity 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .flux-composer-shell-glow {
+  opacity: 0.5;
+}
+
+.flux-composer-shell-glow::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 250%;
+  aspect-ratio: 1 / 1;
+  margin-left: -125%;
+  margin-top: -125%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    #00f0ff 58deg,
+    #a855f7 148deg,
+    transparent 215deg,
+    #38bdf8 290deg,
+    #00f0ff 360deg
+  );
+  animation: flux-spin-cw 4.4s linear infinite;
+  will-change: transform;
+}
+
+/* Electric Violet Wave when a Book / Question PDF is attached */
+.flux-composer-shell[data-book-attached='true'] .flux-composer-shell-glow::before {
+  background: conic-gradient(
+    from 0deg,
+    #a855f7 0deg,
+    #e879f9 95deg,
+    #6366f1 185deg,
+    #c084fc 275deg,
+    #a855f7 360deg
+  );
+  animation-duration: 3.6s;
+}
+
+/* Intense Emerald-Cyan Beam when Deep Solve is ON */
+.flux-composer-shell[data-deep-solve='true'] .flux-composer-shell-glow::before {
+  background: conic-gradient(
+    from 0deg,
+    #00f0ff 0deg,
+    #10b981 90deg,
+    #34d399 175deg,
+    #06b6d4 265deg,
+    #00f0ff 360deg
+  );
+  animation-duration: 2.9s;
+}
+
+.flux-composer-shell:focus-within .flux-composer-shell-glow,
+.flux-composer-shell[data-deep-solve='true'] .flux-composer-shell-glow,
+.flux-composer-shell[data-book-attached='true'] .flux-composer-shell-glow,
+.flux-composer-shell[data-dragging='true'] .flux-composer-shell-glow {
+  opacity: 1;
+}
+
+.flux-composer-shell:focus-within {
+  box-shadow: 0 12px 34px -14px rgba(14, 165, 233, 0.28),
+    0 0 22px -8px rgba(124, 58, 237, 0.22);
+}
+
+.dark .flux-composer-shell:focus-within {
+  box-shadow: 0 16px 42px -14px rgba(0, 240, 255, 0.34),
+    0 0 28px -10px rgba(168, 85, 247, 0.3);
+}
+
+.flux-composer-shell[data-book-attached='true'] {
+  box-shadow: 0 14px 36px -14px rgba(168, 85, 247, 0.34),
+    0 0 24px -8px rgba(232, 121, 249, 0.24);
+}
+
+.dark .flux-composer-shell[data-book-attached='true'] {
+  box-shadow: 0 16px 44px -14px rgba(168, 85, 247, 0.44),
+    0 0 30px -10px rgba(232, 121, 249, 0.34);
+}
+
+.flux-composer-shell[data-deep-solve='true'] {
+  box-shadow: 0 14px 38px -14px rgba(16, 185, 129, 0.36),
+    0 0 26px -8px rgba(0, 240, 255, 0.3);
+}
+
+.dark .flux-composer-shell[data-deep-solve='true'] {
+  box-shadow: 0 18px 46px -14px rgba(16, 185, 129, 0.46),
+    0 0 32px -10px rgba(0, 240, 255, 0.42);
+}
+
+/* Message Arrival Flash & Ending Holographic Top-Border Completion Sweep */
+.flux-msg-arrival {
+  animation: flux-msg-arrival-flash 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+
+.flux-completion-sweep {
+  position: relative;
+}
+
+.flux-completion-sweep::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 64%;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 240, 255, 0.95) 35%,
+    rgba(52, 211, 153, 1) 65%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.85), 0 0 10px rgba(16, 185, 129, 0.75);
+  animation: flux-holo-top-sweep 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1 forwards;
+  pointer-events: none;
+  z-index: 20;
+  will-change: transform, opacity;
+}
+
+/* Code Block & PDF Citation Pill Hover Glow */
+.flux-code-block {
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flux-code-block:hover {
+  border-color: rgba(8, 145, 178, 0.42);
+  box-shadow: 0 10px 26px -14px rgba(8, 145, 178, 0.28);
+}
+
+.dark .flux-code-block:hover {
+  border-color: rgba(0, 240, 255, 0.44);
+  box-shadow: 0 12px 32px -14px rgba(0, 240, 255, 0.34),
+    0 0 18px -10px rgba(168, 85, 247, 0.25);
+}
+
+.flux-citation-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 2rem;
+  padding: 0.08rem 0.5rem;
+  margin: 0 0.1rem;
+  border-radius: 9999px;
+  font-family: var(--flux-font-mono);
+  font-size: 0.76em;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  vertical-align: baseline;
+  color: var(--flux-accent-ink);
+  background-color: var(--flux-accent-tint);
+  border: 1px solid var(--flux-accent-border);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease;
+}
+
+.flux-citation-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--flux-accent);
+  box-shadow: 0 0 14px -3px var(--flux-accent-glow);
+}
+
+/* Animated Checkmark Burst (Copy / Save to Study Brain) */
+.flux-check-burst {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flux-check-burst > svg {
+  animation: flux-check-pop 0.34s cubic-bezier(0.16, 1, 0.3, 1) 1 both;
+  will-change: transform, opacity;
+}
+
+.flux-check-burst::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(16, 185, 129, 0.85);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+  animation: flux-burst-ring 0.48s cubic-bezier(0.16, 1, 0.3, 1) 1 forwards;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Verified 3-Gate Badge Subtle Emerald Neon Shimmer */
+.flux-verified-shimmer {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 16px -4px rgba(16, 185, 129, 0.45);
+}
+
+.flux-verified-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(52, 211, 153, 0.38) 50%,
+    transparent 100%
+  );
+  animation: flux-verified-sweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Smooth 60fps Tactile Micro-Interactions */
+.flux-interactive {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 150ms ease;
+}
+
+.flux-interactive:hover:not(:disabled) {
+  transform: translate3d(0, -1px, 0);
+}
+
+.dark .flux-interactive:hover:not(:disabled) {
+  box-shadow: 0 6px 20px -8px rgba(0, 240, 255, 0.34);
+}
+
+.flux-interactive:active:not(:disabled) {
+  transform: translate3d(0, 0, 0) scale(0.955);
+}
+
+.flux-tactile {
+  transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease;
+  will-change: transform;
+}
+
+.flux-tactile:hover:not(:disabled) {
+  transform: translate3d(0, -1.5px, 0) scale(1.015);
+  box-shadow: 0 8px 24px -8px var(--flux-accent-glow);
+}
+
+.flux-tactile:active:not(:disabled) {
+  transform: translate3d(0, 0.5px, 0) scale(0.935);
+}
+
+/* Active Sidebar Left Neon Bar */
+.flux-sidebar-active-bar {
+  background: linear-gradient(180deg, #00f0ff 0%, #38bdf8 55%, #a855f7 100%);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.85), 0 0 4px rgba(0, 240, 255, 0.9);
+}
+
+.flux-focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--flux-canvas), 0 0 0 4px var(--flux-accent);
+}
+
+.flux-safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* ============================================================================
+   Global Custom Scrollbars (Cyber Frost Light / Cyber Neon Dark)
+   ============================================================================ */
+html,
+body,
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(79, 70, 229, 0.3) #e8eef7;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #e8eef7;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(79, 70, 229, 0.28);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 70, 229, 0.55);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.dark,
+.dark * {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 240, 255, 0.32) #070b14;
+}
+
+.dark::-webkit-scrollbar-track,
+.dark *::-webkit-scrollbar-track {
+  background: #070b14;
+}
+
+.dark::-webkit-scrollbar-thumb,
+.dark *::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.28);
+  border-radius: 9999px;
+}
+
+.dark::-webkit-scrollbar-thumb:hover,
+.dark *::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.65);
+}
+
+.dark::-webkit-scrollbar-corner,
+.dark *::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Workspace Tools Tab Strip — Visible Cyber Neon Horizontal Slider */
+.flux-tools-scrollbar {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #0891b2 #e2ecf8;
+}
+
+.flux-tools-scrollbar::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+
+.flux-tools-scrollbar::-webkit-scrollbar-track {
+  background: #e2ecf8;
+  border-radius: 9999px;
+}
+
+.flux-tools-scrollbar::-webkit-scrollbar-thumb {
+  background: #0891b2;
+  border-radius: 9999px;
+}
+
+.flux-tools-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #0284c7;
+}
+
+.dark .flux-tools-scrollbar {
+  scrollbar-color: #00e5ff #0a1020;
+}
+
+.dark .flux-tools-scrollbar::-webkit-scrollbar-track {
+  background: #0a1020;
+  border-radius: 9999px;
+}
+
+.dark .flux-tools-scrollbar::-webkit-scrollbar-thumb {
+  background: #00e5ff;
+  border-radius: 9999px;
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.65);
+}
+
+.dark .flux-tools-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #5ef3ff;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.9);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .flux-shimmer-text {
+    animation: none;
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    color: var(--flux-ink-secondary);
+  }
+  .flux-composer-shell-glow::before,
+  .flux-verified-shimmer::after,
+  .flux-completion-sweep::after,
+  .flux-check-burst > svg,
+  .flux-check-burst::after,
+  .flux-aurora-cyan,
+  .flux-aurora-violet,
+  .flux-ambient-beam-a,
+  .flux-ambient-beam-b,
+  .flux-intro-spin-cw,
+  .flux-intro-spin-ccw,
+  .flux-core-orb,
+  .flux-eq-bar,
+  .flux-laser-scan,
+  .flux-orbit-cw,
+  .flux-orbit-ccw,
+  .flux-book-wave-line,
+  .flux-book-ripple-beam,
+  .flux-radar-sweep,
+  .flux-radar-ripple,
+  .flux-radar-ripple-delayed,
+  .flux-breath-outer,
+  .flux-breath-inner,
+  .flux-cursor-beam,
+  .flux-msg-arrival {
+    animation: none !important;
+  }
+  .flux-spotlight-card:hover:not(:disabled),
+  .flux-tactile:hover:not(:disabled),
+  .flux-tactile:active:not(:disabled),
+  .flux-interactive:hover:not(:disabled),
+  .flux-interactive:active:not(:disabled) {
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================================
+   AI- & Human-Readable Vector PDF Print View (@media print)
+   ============================================================================ */
+@media screen {
+  .flux-print-sheet {
+    position: fixed;
+    left: -99999px;
+    top: 0;
+    width: 760px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+/* Prevent left-edge clipping of multi-digit ordered list markers (10+, 100+) & code line-number gutters */
+.flux-markdown-content,
+.prose {
+  overflow-x: visible;
+}
+
+.flux-markdown-content ol,
+.prose ol {
+  padding-left: 2.25rem;
+  list-style-position: outside;
+  font-variant-numeric: tabular-nums;
+  overflow-x: visible;
+}
+
+.flux-markdown-content ol ol,
+.flux-markdown-content ul ol,
+.flux-markdown-content ol ul,
+.flux-markdown-content ul ul,
+.prose ol ol,
+.prose ul ol,
+.prose ol ul,
+.prose ul ul {
+  padding-left: 1.75rem;
+}
+
+.flux-markdown-content li,
+.prose li {
+  overflow-x: visible;
+}
+
+.flux-markdown-content li::marker,
+.prose li::marker {
+  font-variant-numeric: tabular-nums;
+}
+
+.flux-code-line-number,
+.flux-code-block .linenumber,
+.flux-code-block [data-line-number] {
+  min-width: 3rem;
+  padding-right: 0.75rem;
+  flex-shrink: 0;
+  overflow: visible;
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  @page {
+    size: auto;
+    margin: 14mm 14mm 16mm 14mm;
+  }
+
+  html,
+  body,
+  .dark,
+  .dark body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .flux-screen-root {
+    display: none !important;
+  }
+
+  .flux-print-sheet {
+    display: block !important;
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-family: var(--flux-font-ui);
+    overflow: visible !important;
+  }
+
+  .flux-print-sheet *,
+  .flux-print-sheet *::before,
+  .flux-print-sheet *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .flux-print-sheet .flux-print-markdown,
+  .flux-print-sheet .flux-print-markdown p,
+  .flux-print-sheet .flux-print-markdown li,
+  .flux-print-sheet .flux-print-markdown h1,
+  .flux-print-sheet .flux-print-markdown h2,
+  .flux-print-sheet .flux-print-markdown h3,
+  .flux-print-sheet .flux-print-markdown h4,
+  .flux-print-sheet .flux-print-markdown strong,
+  .flux-print-sheet .flux-print-markdown td,
+  .flux-print-sheet .flux-print-markdown th,
+  .flux-print-sheet .flux-print-markdown blockquote {
+    color: #0f172a !important;
+  }
+
+  .flux-print-sheet .flux-print-markdown code {
+    color: #0f172a !important;
+    background-color: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .flux-print-sheet .flux-print-code,
+  .flux-print-sheet pre {
+    background-color: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    overflow: visible !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .flux-print-sheet .flux-print-diagram,
+  .flux-print-sheet .flux-print-diagram svg {
+    max-width: 100% !important;
+    height: auto !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .flux-print-sheet .katex-display {
+    overflow: visible !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .flux-print-sheet table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .flux-print-sheet th,
+  .flux-print-sheet td {
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+  }
+
+  .flux-print-sheet .flux-print-turn {
+    break-inside: auto;
+  }
+}

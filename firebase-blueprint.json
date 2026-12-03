@@ -1,0 +1,690 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Client-editable user profile preferences stored inside users/{uid}.",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Optional display name for the user."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional avatar URL."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "bn", "auto"],
+          "description": "Preferred response language (English, Bangla, or Auto)."
+        },
+        "onboardingCompleted": {
+          "type": "boolean",
+          "description": "Whether the user has completed or skipped first-run onboarding."
+        }
+      },
+      "required": ["preferredLanguage"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Account document at users/{uid}. The tier field is strictly server-owned via Firebase Admin SDK.",
+      "type": "object",
+      "properties": {
+        "tier": {
+          "type": "string",
+          "enum": ["free", "premium"],
+          "description": "Server-managed subscription tier. Clients can never write this field."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of user profile creation."
+        },
+        "profile": {
+          "type": "object",
+          "$ref": "#/entities/UserProfile",
+          "description": "User profile preferences."
+        }
+      },
+      "required": ["createdAt", "profile"]
+    },
+    "UsageRecord": {
+      "title": "UsageRecord",
+      "description": "Daily per-user message counter at usage/{uid_YYYY-MM-DD}. Written strictly by the server Admin SDK.",
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "description": "Number of messages sent by the user on the UTC date."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last server update timestamp."
+        }
+      },
+      "required": ["count"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "A specialist workspace conversation owned by a single user.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the chat owner."
+        },
+        "layer": {
+          "type": "string",
+          "enum": ["cse", "study", "wellness"],
+          "description": "Internal Flux AI specialist core ID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Conversation title."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-modified timestamp."
+        }
+      },
+      "required": ["ownerUid", "layer", "title", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "An individual message inside chats/{chatId}/messages/{messageId}.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owning user."
+        },
+        "chatId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent chat document ID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"],
+          "description": "Message author role."
+        },
+        "layer": {
+          "type": "string",
+          "enum": ["cse", "study", "wellness"],
+          "description": "Specialist core that handled the message."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000,
+          "description": "Plain-text or Markdown message content."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["ownerUid", "chatId", "role", "layer", "content", "createdAt"]
+    },
+    "Deck": {
+      "title": "Deck",
+      "description": "Spaced-repetition study deck owned by a single user (Flux Nex Core).",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the deck owner."
+        },
+        "layer": {
+          "type": "string",
+          "enum": ["cse", "study", "wellness"],
+          "description": "Associated Flux AI layer."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Deck title."
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Course or topic label."
+        },
+        "cards": {
+          "type": "array",
+          "description": "Bounded array of study cards (max 100 per deck)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-modified timestamp."
+        }
+      },
+      "required": ["ownerUid", "layer", "title", "subject", "cards", "createdAt", "updatedAt"]
+    },
+    "PlannerItem": {
+      "title": "PlannerItem",
+      "description": "Study or engineering task item owned by a single user.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the task owner."
+        },
+        "layer": {
+          "type": "string",
+          "enum": ["cse", "study", "wellness"],
+          "description": "Associated Flux AI layer."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Task title."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "in_progress", "completed"],
+          "description": "Task workflow status. 'completed' is terminal."
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional ISO date string for due date."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Optional task notes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-modified timestamp."
+        }
+      },
+      "required": ["ownerUid", "layer", "title", "status", "createdAt", "updatedAt"]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "description": "Immutable user feedback submission owned by the submitting user.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the feedback author."
+        },
+        "layer": {
+          "type": "string",
+          "enum": ["cse", "study", "wellness"],
+          "description": "Specialist core the feedback refers to."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["routing", "quality", "safety", "bug", "general"],
+          "description": "Feedback classification."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Feedback prose."
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Optional 1-5 satisfaction score."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["ownerUid", "layer", "category", "message", "createdAt"]
+    },
+    "CodeforcesProgress": {
+      "title": "CodeforcesProgress",
+      "description": "Owner-scoped Codeforces Coach progress (default handle, solved checklist, weekly goal).",
+      "type": "object",
+      "properties": {
+        "defaultHandle": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "User's saved Codeforces handle."
+        },
+        "solvedProblemIds": {
+          "type": "array",
+          "description": "Bounded list of problem IDs marked solved (max 200)."
+        },
+        "weeklyGoal": {
+          "type": "integer",
+          "description": "Weekly target number of solved problems (1-100)."
+        },
+        "weeklySolvedIds": {
+          "type": "array",
+          "description": "Bounded list of problem IDs solved during the current ISO week (max 200)."
+        },
+        "weekKey": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[0-9]{4}-W[0-9]{2}$",
+          "description": "ISO week identifier (YYYY-Www)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last progress update."
+        }
+      },
+      "required": ["defaultHandle", "solvedProblemIds", "weeklyGoal", "weeklySolvedIds", "weekKey", "updatedAt"]
+    },
+    "StudyBrainFile": {
+      "title": "StudyBrainFile",
+      "description": "Owner-scoped study note or sharded textbook/PDF metadata saved inside AI_STUDY_BRAIN.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Display title or filename of the study note or book."
+        },
+        "subjectTag": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Optional subject or course tag (e.g., Physics, CSE-1102)."
+        },
+        "fileType": {
+          "type": "string",
+          "enum": ["note", "txt", "md", "csv", "json", "pdf"],
+          "description": "Normalized source file type."
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 160000,
+          "description": "Empty string for sharded files; inline plain text for legacy single-document files."
+        },
+        "preview": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Short plain-text preview snippet."
+        },
+        "charCount": {
+          "type": "integer",
+          "description": "Total extracted character count (up to 2,000,000 characters)."
+        },
+        "pageCount": {
+          "type": "integer",
+          "description": "Total detected page count for PDFs or multi-page documents."
+        },
+        "chunkCount": {
+          "type": "integer",
+          "description": "Total number of overlapping chunks stored across shards."
+        },
+        "shardCount": {
+          "type": "integer",
+          "description": "Total number of shard documents under shards/{shardIndex}."
+        },
+        "tocOutline": {
+          "type": "array",
+          "description": "Up to 80 detected chapter/week/section headings with page numbers."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether the extracted text was capped at the 2,000,000-char limit."
+        },
+        "originalSizeBytes": {
+          "type": "integer",
+          "description": "Original uploaded file size in bytes (up to 50 MB)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp."
+        }
+      },
+      "required": ["title", "content"]
+    },
+    "StudyBrainShard": {
+      "title": "StudyBrainShard",
+      "description": "Packed chunk shard document under studyBrain/{uid}/files/{fileId}/shards/{shardIndex}.",
+      "type": "object",
+      "properties": {
+        "shardIndex": {
+          "type": "integer",
+          "description": "Zero-based shard sequence index."
+        },
+        "chunkStart": {
+          "type": "integer",
+          "description": "First chunk index stored in this shard."
+        },
+        "chunkEnd": {
+          "type": "integer",
+          "description": "Last chunk index stored in this shard."
+        },
+        "charCount": {
+          "type": "integer",
+          "description": "Total text characters packed in this shard."
+        },
+        "chunks": {
+          "type": "array",
+          "description": "Array of overlapping chunk objects ({ index, pageNumber, pageStart, pageEnd, chapterHeading, heading, text })."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp."
+        }
+      },
+      "required": ["shardIndex", "chunks"]
+    },
+    "StudyDeck": {
+      "title": "StudyDeck",
+      "description": "Owner-scoped saved Study Suite flashcard deck under studyDecks/{uid}/decks/{deckId}.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Flashcard deck title."
+        },
+        "sourceTitle": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Optional AI_STUDY_BRAIN source file title or custom topic."
+        },
+        "cards": {
+          "type": "array",
+          "description": "Bounded array of up to 50 flashcards ({ id, front, back, pageRef?, hint? })."
+        },
+        "masteredIds": {
+          "type": "array",
+          "description": "Bounded array of card IDs rated Got It."
+        },
+        "reviewIds": {
+          "type": "array",
+          "description": "Bounded array of card IDs rated Review Again."
+        },
+        "provider": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional generating AI provider ID."
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional generating AI model ID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp."
+        }
+      },
+      "required": ["title", "cards"]
+    },
+    "StudyPlan": {
+      "title": "StudyPlan",
+      "description": "Owner-scoped saved Study Suite exam planner under studyPlans/{uid}/plans/{planId}.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Study plan title."
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Brief overview of study pacing and revision strategy."
+        },
+        "sourceTitle": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Optional AI_STUDY_BRAIN source file title or exam course name."
+        },
+        "examDate": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Optional exam date string."
+        },
+        "dailyHours": {
+          "type": "number",
+          "description": "Daily target study hours."
+        },
+        "days": {
+          "type": "array",
+          "description": "Bounded array of up to 60 daily schedule entries with task checklists."
+        },
+        "provider": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional generating AI provider ID."
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional generating AI model ID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp."
+        }
+      },
+      "required": ["title", "days"]
+    },
+    "ThreadConversation": {
+      "title": "ThreadConversation",
+      "description": "Owner-scoped persistent cloud chat conversation stored under threads/{uid}/conversations/{threadId}.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Conversation thread identifier."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Readable conversation title (auto-generated or user-renamed)."
+        },
+        "core": {
+          "type": "string",
+          "enum": ["auto", "cod", "nex", "core1"],
+          "description": "Active Flux AI core associated with the thread."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the conversation is pinned at the top of Recent Threads."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total number of messages stored in this conversation (capped at 100)."
+        },
+        "lastPreview": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Short preview snippet of the latest message."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thread creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last conversation update timestamp."
+        },
+        "messages": {
+          "type": "array",
+          "description": "Bounded array of up to 100 latest messages ({ id, role, content, coreUsed?, provider?, model?, crisisAlert?, createdAt })."
+        }
+      },
+      "required": ["id", "title", "core", "pinned", "messageCount", "messages"]
+    },
+    "UserLearningProfile": {
+      "title": "UserLearningProfile",
+      "description": "Owner-only personal learning profile preferences and custom instructions for chat and Study Suite personalization.",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Optional preferred display name."
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Optional learner role such as CSE Undergrad or HSC Candidate."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["English", "Bangla (বাংলা)", "English + Bangla Mix"],
+          "description": "Preferred response language."
+        },
+        "codingLanguage": {
+          "type": "string",
+          "enum": ["C++20", "Python", "TypeScript / JS", "Java", "Auto"],
+          "description": "Primary coding language preference for Flux Cod Core."
+        },
+        "explanationStyle": {
+          "type": "string",
+          "enum": [
+            "Concise & Exam-Focused",
+            "Step-by-Step Worked Solutions",
+            "Deep Conceptual & Intuition"
+          ],
+          "description": "Preferred pedagogical explanation depth."
+        },
+        "answerStyle": {
+          "type": "string",
+          "enum": ["brief", "normal", "detailed"],
+          "description": "Preferred response verbosity style (Brief, Normal, Detailed; default Normal)."
+        },
+        "customInstructions": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Optional custom guidance (UI caps at 500 chars) subordinate to Flux AI core safety guardrails."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp."
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profile document; tier is server-only via Admin SDK."
+    },
+    "/usage/{usageId}": {
+      "schema": { "$ref": "#/entities/UsageRecord" },
+      "description": "Daily usage counter keyed as {uid}_{YYYY-MM-DD}; strictly server-written."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/Chat" },
+      "description": "User-owned workspace conversations."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "User-owned messages belonging to a parent chat."
+    },
+    "/decks/{deckId}": {
+      "schema": { "$ref": "#/entities/Deck" },
+      "description": "User-owned spaced-repetition study decks."
+    },
+    "/planner/{itemId}": {
+      "schema": { "$ref": "#/entities/PlannerItem" },
+      "description": "User-owned study and engineering planner items."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/Feedback" },
+      "description": "User-owned product and safety feedback entries."
+    },
+    "/codeforcesProgress/{uid}": {
+      "schema": { "$ref": "#/entities/CodeforcesProgress" },
+      "description": "User-owned Codeforces Coach checklist, default handle, and weekly goal."
+    },
+    "/studyBrain/{uid}/files/{fileId}": {
+      "schema": { "$ref": "#/entities/StudyBrainFile" },
+      "description": "User-owned AI_STUDY_BRAIN saved study notes and sharded textbook metadata."
+    },
+    "/studyBrain/{uid}/files/{fileId}/shards/{shardIndex}": {
+      "schema": { "$ref": "#/entities/StudyBrainShard" },
+      "description": "User-owned AI_STUDY_BRAIN chunk shards storing full-book text."
+    },
+    "/studyDecks/{uid}/decks/{deckId}": {
+      "schema": { "$ref": "#/entities/StudyDeck" },
+      "description": "User-owned Study Suite flashcard decks and mastery progress."
+    },
+    "/studyPlans/{uid}/plans/{planId}": {
+      "schema": { "$ref": "#/entities/StudyPlan" },
+      "description": "User-owned Study Suite exam study plans and task completion state."
+    },
+    "/threads/{uid}/conversations/{threadId}": {
+      "schema": { "$ref": "#/entities/ThreadConversation" },
+      "description": "User-owned persistent cloud chat threads with pin, rename, and up to 100 messages."
+    },
+    "/userProfiles/{uid}": {
+      "schema": { "$ref": "#/entities/UserLearningProfile" },
+      "description": "Owner-only personal learning profile (role, language, coding language, explanation style, and custom instructions)."
+    }
+  }
+}
